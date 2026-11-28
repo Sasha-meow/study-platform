@@ -1,0 +1,295 @@
+### Переменные
+@host = http://localhost:8080
+
+### ===== Users =====
+
+### Создать преподавателя
+POST {{host}}/api/users
+Content-Type: application/json
+
+{
+  "name": "Petr",
+  "email": "petr@example.com",
+  "role": "TEACHER"
+}
+
+### Создать студента
+POST {{host}}/api/users
+Content-Type: application/json
+
+{
+  "name": "Ivan",
+  "email": "ivan@example.com",
+  "role": "STUDENT"
+}
+
+### Список пользователей
+GET {{host}}/api/users
+
+### Получить пользователя по id
+GET {{host}}/api/users/1
+
+### Обновить пользователя
+PUT {{host}}/api/users/1
+Content-Type: application/json
+
+{
+  "name": "Ivan Ivanov",
+  "email": "ivan@example.com",
+  "role": "STUDENT"
+}
+
+### Создать профиль
+POST {{host}}/api/users/1/profile
+Content-Type: application/json
+
+{
+  "bio": "Java lover",
+  "phone": "+79990000000"
+}
+
+### Получить профиль
+GET {{host}}/api/users/1/profile
+
+### ===== Categories =====
+
+### Создать категорию
+POST {{host}}/api/categories
+Content-Type: application/json
+
+{
+  "name": "Programming"
+}
+
+### Список категорий
+GET {{host}}/api/categories
+
+### ===== Tags =====
+
+### Создать тег
+POST {{host}}/api/tags
+Content-Type: application/json
+
+{
+  "name": "Java"
+}
+
+### Список тегов
+GET {{host}}/api/tags
+
+### ===== Courses =====
+
+### Создать курс
+POST {{host}}/api/courses
+Content-Type: application/json
+
+{
+  "title": "Java Basics",
+  "description": "Intro to Java",
+  "duration": "40h",
+  "categoryId": 1,
+  "teacherId": 1
+}
+
+### Список курсов
+GET {{host}}/api/courses
+
+### Список курсов с фильтром по категории
+GET {{host}}/api/courses?categoryId=1
+
+### Получить курс (полный, с модулями и уроками)
+GET {{host}}/api/courses/1
+
+### Обновить курс
+PUT {{host}}/api/courses/1
+Content-Type: application/json
+
+{
+  "title": "Java Advanced",
+  "description": "Advanced Java",
+  "duration": "60h",
+  "categoryId": 1,
+  "teacherId": 1
+}
+
+### ===== Modules =====
+
+### Создать модуль в курсе
+POST {{host}}/api/modules
+Content-Type: application/json
+
+{
+  "title": "Module 1: Basics",
+  "orderIndex": 1,
+  "description": "Introduction",
+  "courseId": 1
+}
+
+### Список модулей курса
+GET {{host}}/api/modules?courseId=1
+
+### ===== Lessons =====
+
+### Создать урок в модуле
+POST {{host}}/api/lessons
+Content-Type: application/json
+
+{
+  "title": "Lesson 1: Intro",
+  "content": "Welcome",
+  "videoUrl": "https://example.com/v1",
+  "moduleId": 1
+}
+
+### Список уроков модуля
+GET {{host}}/api/lessons?moduleId=1
+
+### ===== Enrollments =====
+
+### Записать студента на курс
+POST {{host}}/api/enrollments
+Content-Type: application/json
+
+{
+  "studentId": 2,
+  "courseId": 1
+}
+
+### Список записей (студенты курса)
+GET {{host}}/api/enrollments?courseId=1
+
+### Курсы студента
+GET {{host}}/api/enrollments?studentId=2
+
+### Изменить статус записи
+PUT {{host}}/api/enrollments/1/status
+Content-Type: application/json
+
+{
+  "status": "COMPLETED"
+}
+
+### Отписаться
+DELETE {{host}}/api/enrollments/1
+
+### ===== Assignments =====
+
+### Создать задание
+POST {{host}}/api/assignments
+Content-Type: application/json
+
+{
+  "title": "Homework 1",
+  "description": "Solve exercises",
+  "maxScore": 100,
+  "lessonId": 1
+}
+
+### Список заданий урока
+GET {{host}}/api/assignments?lessonId=1
+
+### ===== Submissions =====
+
+### Студент сдаёт решение
+POST {{host}}/api/assignments/1/submit
+Content-Type: application/json
+
+{
+  "studentId": 2,
+  "content": "My solution"
+}
+
+### Оценить решение
+PUT {{host}}/api/submissions/1/grade
+Content-Type: application/json
+
+{
+  "score": 85,
+  "feedback": "Good work"
+}
+
+### Список сдач по заданию
+GET {{host}}/api/assignments/1/submissions
+
+### Сдачи студента
+GET {{host}}/api/submissions?studentId=2
+
+### ===== Quizzes =====
+
+### Создать тест по модулю
+POST {{host}}/api/quizzes
+Content-Type: application/json
+
+{
+  "title": "Module 1 Quiz",
+  "timeLimit": 30,
+  "moduleId": 1
+}
+
+### Создать вопрос SINGLE_CHOICE
+POST {{host}}/api/questions
+Content-Type: application/json
+
+{
+  "text": "What is 2+2?",
+  "type": "SINGLE_CHOICE",
+  "quizId": 1
+}
+
+### Создать вариант ответа (правильный)
+POST {{host}}/api/options
+Content-Type: application/json
+
+{
+  "text": "4",
+  "isCorrect": true,
+  "questionId": 1
+}
+
+### Создать вариант ответа (неправильный)
+POST {{host}}/api/options
+Content-Type: application/json
+
+{
+  "text": "5",
+  "isCorrect": false,
+  "questionId": 1
+}
+
+### Полный тест (с вопросами и вариантами)
+GET {{host}}/api/quizzes/1/full
+
+### Студент проходит тест
+POST {{host}}/api/quizzes/1/take
+Content-Type: application/json
+
+{
+  "studentId": 2,
+  "answers": {
+    "1": [1]
+  }
+}
+
+### Результаты теста
+GET {{host}}/api/quizzes/1/results
+
+### Результаты студента
+GET {{host}}/api/quiz-results?studentId=2
+
+### ===== Course Reviews =====
+
+### Оставить отзыв
+POST {{host}}/api/courses/1/reviews
+Content-Type: application/json
+
+{
+  "studentId": 2,
+  "rating": 5,
+  "comment": "Great course!"
+}
+
+### Отзывы курса
+GET {{host}}/api/courses/1/reviews
+
+### Отзывы студента
+GET {{host}}/api/reviews?studentId=2
